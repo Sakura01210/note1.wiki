@@ -19,4 +19,6 @@ systemctl start docker
 docker pull centos:centos7.9.2009
 ```
 4.運行docker(這邊使用的是簡單的指令，也沒有跑bash，所以跑完它就關閉了)
-`$ docker run centos:centos7.9.2009 echo "hello"`
+`
+$ docker run centos:centos7.9.2009 echo "hello"
+`
