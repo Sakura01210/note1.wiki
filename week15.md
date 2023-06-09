@@ -123,6 +123,6 @@ ansible server1 -m shell -a "rpm-qa | grep httpd; rpm -qa | grep vsftp"
 > 練習
 * 將埠號改成8080
     1. 將檔案拷貝回本地
-```
-ansible server1 -m fetch -a "src=/etc/httpd/conf/httpd.conf dest=/root"
-```
+    ```
+    ansible server1 -m fetch -a "src=/etc/httpd/conf/httpd.conf dest=/root"
+    ```
