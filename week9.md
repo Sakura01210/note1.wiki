@@ -102,3 +102,73 @@ ifconfig
 ```
 docker-compose down
 ```
+# JumpServer
+* 開源的基於Web的SSH控制台，提供集中和安全的遠程服務器和設備訪問
+* 可紀錄帳號密碼，用於管理機器
+* 可記錄每個帳號分別做過的事和時間，可錄影
+* 可設定讓某些危險指令無法使用，例如 rm -f
+* 可製作防火牆，只允許從 jumpserver 連入
+* 手機網路無法負荷
+1.下載安裝
+```
+git clone --depth=1 https://github.com/wojiushixiaobai/Dockerfile.git
+```
+```
+cd Dockerfile
+```
+```
+cp config_example.conf .env
+```
+```
+docker-compose -f docker-compose-network.yml -f docker-compose-redis.yml -f docker-compose-mariadb.yml -f docker-compose-init-db.yml up -d
+```
+```
+docker exec -i jms_core bash -c './jms upgrade_db'
+```
+```
+docker exec -i jms_core bash -c './jms upgrade_db'
+```
+```
+docker-compose -f docker-compose-network.yml -f docker-compose-redis.yml -f docker-compose-mariadb.yml -f docker-compose.yml up -d
+```
+![jumpserver-1](https://github.com/Sakura01210/note1/assets/79677919/39c1ebc1-0105-4866-997b-2239424a6b40)
+2.確認 80 埠沒被占用
+* 在第一步的最後一個指令前使用
+```
+netstat -tunlp | grep 80
+```
+3.查看IP
+```
+ifconfig
+```
+4.在瀏覽器上輸入 IP位置
+
+5.初始登入
+```
+用戶名 : admin
+密碼 : admin
+```
+* 第一次需要更改
+```
+用戶名 : admin
+密碼 : 123456
+```
+![jumpserver-2](https://github.com/Sakura01210/note1/assets/79677919/3b035692-5d43-4d28-90d3-851e9e9adb74)
+> 系統簡介
+* Administrator(系統管理者) : 進行管理配置設定、稽核，所有權力他都有
+
+* Audlit(稽核者) : 查看誰做了什麼事
+
+* User(一般使用者)
+
+* * 創建新使用者
+    ```
+    Name : Tom             # 可以不用跟虛擬機上的名字一樣
+    Username : Tom
+    Email : tom@abc.com
+    
+    Password : 123456      # 要6位數
+    MFA : Disable          # MFA : 多重認證
+    System roles : User
+    Is active : open
+    ```
