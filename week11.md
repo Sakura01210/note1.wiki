@@ -193,12 +193,14 @@ systemctl enable zabbix-agent
 systemctl status zabbix-agent
 ```
 ![zabbix-4](https://github.com/Sakura01210/note1/assets/79677919/ae39799d-3d81-45d8-a025-94bb34ceef46)
+
 6.查看 Zabbix 使用的 Port
 
 ```
 netstat -tunlp | grep zabbix
 ```
 ![zabbix-5](https://github.com/Sakura01210/note1/assets/79677919/3795ead3-db3b-4c97-b2c5-590da2bf070c)
+
 7.Configuration -> Hosts -> Create -> 以下設定好後按 Add
 
   * Host
