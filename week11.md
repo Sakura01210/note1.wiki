@@ -222,4 +222,5 @@ zabbix_get -s 192.168.198.133 -p 10050 -k "system.hostname"
 ```
 ![zabbix-9](https://github.com/Sakura01210/note1/assets/79677919/01c25ec8-5b31-4861-a2dc-84cadc2e37ef)
   * ZBX 要亮起綠色的才有成功
+
 ![zabbix-10](https://github.com/Sakura01210/note1/assets/79677919/8868e056-40dc-4e38-98af-009feace276f)
