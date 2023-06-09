@@ -81,8 +81,9 @@ grant all privileges on zabbix_db.* to zabbix@localhost;
 quit;
 ```
 6.下載 Zabbix
-  * 到 [zabbix官網](https://www.zabbix.com/)下載 [5.0LTS centos7的版本](https://www.zabbix.com/downloadzabbix=5.0&os_distribution=centos&os_version=7&components=server_frontend_agent&db=mysql&ws=apache)
-  * Linux 下載盡量選 LTS(Long Tern Support 長期維護)版本
+
+* 到 [zabbix官網](https://www.zabbix.com/)下載 [5.0LTS centos7的版本](https://www.zabbix.com/downloadzabbix=5.0&os_distribution=centos&os_version=7&components=server_frontend_agent&db=mysql&ws=apache)
+* Linux 下載盡量選 LTS(Long Tern Support 長期維護)版本
 ```
 rpm -Uvh https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-5.0-1.el7.noarch.rpm
 ```
@@ -106,14 +107,17 @@ enabled=1
 ...
 ```
 7.安裝前端軟體
+
 ```
 yum install zabbix-web-mysql-scl zabbix-apache-conf-scl -y
 ```
 8.導入 Zabbix 數據，並輸入剛剛設定的密碼`password`
+
 ```
 zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix_db
 ```
 9.修改帳號密碼
+
 ```
 vim /etc/zabbix/zabbix_server.conf
 ```
@@ -190,11 +194,13 @@ systemctl status zabbix-agent
 ```
 ![zabbix-4](https://github.com/Sakura01210/note1/assets/79677919/ae39799d-3d81-45d8-a025-94bb34ceef46)
 6.查看 Zabbix 使用的 Port
+
 ```
 netstat -tunlp | grep zabbix
 ```
 ![zabbix-5](https://github.com/Sakura01210/note1/assets/79677919/3795ead3-db3b-4c97-b2c5-590da2bf070c)
 7.Configuration -> Hosts -> Create -> 以下設定好後按 Add
+
   * Host
 ```
 Host name : clone of CentOS 7-2   # 要被監控的虛擬機的名字
@@ -210,6 +216,7 @@ Link new templates : Template OS Linux by Zabbix agent
 ![zabbix-6](https://github.com/Sakura01210/note1/assets/79677919/5547f8dc-44f3-4eaa-afa3-fc26ced2799d)
 ![zabbix-7](https://github.com/Sakura01210/note1/assets/79677919/c0a39197-eaf0-4d84-aafb-d6e246938f6b)
 8.重複第七步將第三台虛擬機放到 Zabbix 上 
+
 * 測試
 1.在 Server 端上安裝手動測試 Client 端的套件
 ```
