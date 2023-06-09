@@ -25,7 +25,7 @@ $ docker ps
 6.新增網頁
 > * 進到容器裡面，然後進行編輯
 > ```
-> $ docker exec -it [name or container ID] bash
+$ docker exec -it [name or container ID] bash
 # docker exec -it b05 bash
 $ cd /var/www/html
 $ echo "hi 123" > hi.htm
