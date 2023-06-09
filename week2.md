@@ -27,3 +27,4 @@ SSLCertificateFile /etc/letsencrypt/live/terbi.dns.army/cert.pem
 SSLCertificateKeyFile /etc/letsencrypt/live/terbi.dns.army/privkey.pem
 SSLCACertificateFile /etc/letsencrypt/live/terbi.dns.army/fullchain.pem
 ```
+在連線https://terbi.dns.army/hi.htm
