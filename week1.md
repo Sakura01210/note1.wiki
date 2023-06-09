@@ -5,4 +5,4 @@
 ## 虛擬機設定成只有一個網路卡
 ![photo_2023-02-15_11-20-55](https://github.com/Sakura01210/note1/assets/79677919/e9c511cd-131a-4974-a606-75fd038d340d)
 ## 找到IPV6下面的那個
-![https://user-images.githubusercontent.com/79733353/218918253-8874f123-117f-4065-ba57-da5778cc4df9.png](圖)
+![](https://user-images.githubusercontent.com/79733353/218918253-8874f123-117f-4065-ba57-da5778cc4df9.png)
