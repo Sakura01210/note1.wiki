@@ -3,7 +3,9 @@
 [測試網站](https://test-ipv6.com/index.html.zh_TW)
 ![photo_2023-02-15_11-21-03](https://github.com/Sakura01210/note1/assets/79677919/0c28653b-7083-4617-99f2-48d07de7a280)
 ### 虛擬機設定成只有一個網路卡
-![photo_2023-02-15_11-20-55](https://github.com/Sakura01210/note1/assets/79677919/e9c511cd-131a-4974-a606-75fd038d340d)
+![photo_2023-02-15_11-20-55
+![螢幕擷取畫面 2023-06-09 084019](https://github.com/Sakura01210/note1/assets/79677919/f4599ffe-2753-4ebc-8143-73d87b65e806)
+](https://github.com/Sakura01210/note1/assets/79677919/e9c511cd-131a-4974-a606-75fd038d340d)
 ### 找到IPV6
 ![](https://user-images.githubusercontent.com/79733353/218918253-8874f123-117f-4065-ba57-da5778cc4df9.png)
 ### 啟動httpd
