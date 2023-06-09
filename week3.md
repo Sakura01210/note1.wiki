@@ -57,3 +57,4 @@ systemctl start httpd
 ### 打開windows的網路磁碟機，連上linux的ip位置，輸入http:\192.168.160.223即可找到
 ![webdav-2](https://github.com/Sakura01210/note1/assets/79677919/21ccc1f2-081a-4050-81fd-8842659a0587)
 # Linux三劍客 ```awk```/```grep```/```sed```
+[Linux sed 字串取代用法與範例](https://shengyu7697.github.io/linux-sed/)
