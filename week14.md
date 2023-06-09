@@ -48,6 +48,7 @@ ls -ld testdir
 cd testdir
 ```
 12.刪除檔案 c
+
     * 無法刪除
     ```
     rm c
@@ -57,6 +58,7 @@ cd testdir
 13.切換到 root
 
 14.再次刪除檔案 c
+
     * 可刪除
     ```
     rm c
