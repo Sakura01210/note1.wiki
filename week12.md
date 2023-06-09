@@ -60,12 +60,10 @@ Expression : {Centos7-2:system.cpu.util[,idle].avg(1m)}>=5
     cat /dev/urandom | md5sum
     ```
     * 在 Monitoring -> Dashboard
-    ![zabbix-2](https://github.com/Sakura01210/note1/assets/79677919/103b1271-0bb7-46e2- 
-    a99d-fb20a644533c)
+    ![zabbix-2](https://github.com/Sakura01210/note1/assets/79677919/103b1271-0bb7-46e2-a99d-fb20a644533c)
 
     * 在 Monitoring -> Latest data -> Centos7-2的 Graph
-    ![zabbix-3](https://github.com/Sakura01210/note1/assets/79677919/a58c7b06-850a- 
-    4558-9739-212697c19987)
+    ![zabbix-3](https://github.com/Sakura01210/note1/assets/79677919/a58c7b06-850a-4558-9739-212697c19987)
 * 以下在 Server 端做
 6.先到 alertscripts 資料夾下
 ```
