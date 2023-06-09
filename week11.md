@@ -81,8 +81,7 @@ grant all privileges on zabbix_db.* to zabbix@localhost;
 quit;
 ```
 6.下載 Zabbix
-  * 到 [zabbix官網](https://www.zabbix.com/)下載 [5.0LTS centos7的版本](https://www.zabbix.com/download? 
-    zabbix=5.0&os_distribution=centos&os_version=7&components=server_frontend_agent&db=mysql&ws=apache)
+  * 到 [zabbix官網](https://www.zabbix.com/)下載 [5.0LTS centos7的版本](https://www.zabbix.com/downloadzabbix=5.0&os_distribution=centos&os_version=7&components=server_frontend_agent&db=mysql&ws=apache)
   * Linux 下載盡量選 LTS(Long Tern Support 長期維護)版本
 ```
 rpm -Uvh https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-5.0-1.el7.noarch.rpm
