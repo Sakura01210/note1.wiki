@@ -43,6 +43,7 @@ docker run -d -p 8888:80 roy:httpd /usr/sbin/apachectl -DFOREGROUND
 docker ps
 ```
 ![dockerserver-1](https://github.com/Sakura01210/note1/assets/79677919/8e494938-ec98-4052-b732-a8ea98dae5ec)
+
 10.查看IP
 ```
 ifconfig
