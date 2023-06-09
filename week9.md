@@ -161,7 +161,7 @@ ifconfig
 
 * User(一般使用者)
 
-* * 創建新使用者
+  * 創建新使用者
     ```
     Name : Tom             # 可以不用跟虛擬機上的名字一樣
     Username : Tom
@@ -171,4 +171,26 @@ ifconfig
     MFA : Disable          # MFA : 多重認證
     System roles : User
     Is active : open
+    ```
+* Assets(資產) : 需要管理的東西
+  * 創建新資產
+    ```
+    Hostname : centos7-2
+    IP(HOST) : 192.168.198.133   # 需要被管理的虛擬機IP而非jumpserver所在的虛擬機IP
+    Platform : Linux             # 可管理不同作業系統，例如Windows、路由器、交換機等等 
+    Protocols : ssh 22埠         # 進行遠端登入的埠號
+    Node : Default               # 一般節點
+    ```
+* System Users
+  * create
+    ```
+    Name : user
+    Protocol : SSH
+    Username : user
+    passward : user
+    ```
+* Asset permissions
+  * create
+    ```
+    Name : TomForCentos7-2
     ```
