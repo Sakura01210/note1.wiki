@@ -1,4 +1,2 @@
 # Docker
-```
-$ systemctl start docker
-```
+```$ systemctl start docker```
