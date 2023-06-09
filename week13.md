@@ -1,5 +1,6 @@
 # Zabbix LINE Notify
 * [參考](https://dotblogs.com.tw/xerion30476/2019/08/28/153643)
+
 1.開啟 https://notify-bot.line.me/zh_TW/ ，登入帳號，右上角的ID -> 個人頁面 -> 發行權杖 -> 透過1對1聊天接收LINE Notify的通知，取得權杖後要記錄下來，出現後便不再顯示
 ```
 uD0vOlwoDzyW6H5cxO3PfnhzcRoHUt9sfqjKjgpKTq6
