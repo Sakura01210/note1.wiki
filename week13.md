@@ -172,5 +172,4 @@ Applications : General
     Name : SSH_connections > 3
     Expression : {Centos7-3:ssh_connections.last()}>3
     ```
-    ![Zabbix-5](https://github.com/Sakura01210/note1/assets/79677919/424e5a01-d78c-46b7- 
-    be5d-58d18cc9cec5)
+    ![Zabbix-5](https://github.com/Sakura01210/note1/assets/79677919/424e5a01-d78c-46b7-be5d-58d18cc9cec5)
