@@ -54,18 +54,24 @@ chown zabbix:zabbix line_notify.sh
     Problem recovery
     ```
 6.Administration -> Users -> Admin -> Media -> Add
+
     * 以下設定完成要記得按update
+
     ```
     Type : Line Notify
     Send to : XXX          # 第一步取得的權杖
     ```
 7.Configuration -> Actions -> Create action
+
     * Action
+
     ```
     Name : LineNotify
     Conditions : Trigger severity is greater than or equals Warning
     ```
+
     * Operations
+
     ```
     Operation details : 
 	    Send to user groups : Zabbix administrators
@@ -74,6 +80,7 @@ chown zabbix:zabbix line_notify.sh
 	    Send to user groups : Zabbix administrators
 	    Send only to : Line Notify 
     ```
+
 8.到 Client 端測試
 ```
 cat /dev/urandom | md5sum
