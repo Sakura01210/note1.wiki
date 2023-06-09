@@ -126,3 +126,22 @@ ansible server1 -m shell -a "rpm-qa | grep httpd; rpm -qa | grep vsftp"
     ```
     ansible server1 -m fetch -a "src=/etc/httpd/conf/httpd.conf dest=/root"
     ```
+    2.編輯 httpd.conf 將 port 改成 8080
+    ```
+    vim 192.168.198.135/etc/httpd/conf/httpd.conf
+    ```
+    ```
+    listen 8080
+    ```
+    3.將檔案複製回去
+    ```
+    ansible server1 -m copy -a "src=/root/192.168.198.135/etc/httpd/conf/httpd.conf dest=/etc/httpd/conf/httpd.conf"
+    ```
+    4.遠端重啟 server1 的 httpd
+    ```
+    ansible server1 -m service -a "name=httpd state=restarted"
+    ```
+    5.查看 server1 的 8080 port
+    ```
+    curl 192.168.198.135:8080
+    ```
