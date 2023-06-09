@@ -12,3 +12,4 @@ systemctl start httpd
 ```
 使用[dynv6](https://dynv6.com/)
 ![螢幕擷取畫面 2023-06-09 084019](https://github.com/Sakura01210/note1/assets/79677919/afc72fa5-ee80-45b5-abe0-0e97eb7cd76b)
+直接輸入名字(terbi.
