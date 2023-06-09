@@ -126,7 +126,7 @@ ansible server1 -m shell -a "rpm-qa | grep httpd; rpm -qa | grep vsftp"
     ```
     ansible server1 -m fetch -a "src=/etc/httpd/conf/httpd.conf dest=/root"
     ```
-    2.編輯 httpd.conf 將 port 改成 8080
+    2.編輯 `httpd.conf` 將 port 改成 8080
     ```
     vim 192.168.198.135/etc/httpd/conf/httpd.conf
     ```
