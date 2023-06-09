@@ -95,6 +95,7 @@ docker-compose ps
 ifconfig
 ```
 10.在瀏覽器上輸入 IP位置
+
 11.停止 docker-compose
 * 要在使用 `docker-compose up` 的資料夾下使用才能執行
 ```
