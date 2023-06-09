@@ -23,7 +23,7 @@ $ docker run -d -p 8080:80 centos:0.01 /usr/sbin/apachectl -D FOREGROUND
 $ docker ps 
 ```
 6.新增網頁
-> * 進到容器裡面，然後進行編輯
+* 進到容器裡面，然後進行編輯
 ```
 $ docker exec -it [name or container ID] bash
 # docker exec -it b05 bash
