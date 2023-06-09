@@ -19,3 +19,207 @@
 ```
 XXXXXXXXXXXXXXXX
 ```
+2.編輯 Linux 的 Mail 的設定
+```
+gedit /etc/mail.rc
+```
+   * 移動到最下面(需要更改幾個地方)
+```
+set smtp-use-starttls
+set ssl-verify=ignore
+set nss-config-dir=/etc/pki/nssdb/
+set from=jj0927536266@gmail.com             # 設定自己的寄件者信箱
+set smtp=smtp://smtp.gmail.com:587
+set smtp-auth-user=jj0927536266@gmail.com   # 設定 Gmail_Smtp 認證帳號
+set smtp-auth-password=XXXXXXXXXXXXXXXX  # 設定 Google 應用程式密碼(第一步取得的密碼)
+set smtp-auth=login
+```
+  * 測試(寄到第二個信箱)
+```
+echo "hello world" | mail -v -s "Test1234" s110910508@student.nqu.edu.tw 
+```
+> zabbix 做監控系統
+* 在第一台虛擬機(監控用)做
+1.安裝 Maria DB
+```
+yum install mariadb-server mariadb -y
+```
+2.啟動 Mariadb
+```
+systemctl start mariadb
+```
+3.設定安全腳本
+  * 除了設定root密碼外，其他選項Disallow root和Remove test選n，其他都Enter跳過
+```
+mysql_secure_installation
+```
+```
+passwd --> 123456
+```
+4.root 登入 Mysql
+```
+mysql -u root -p
+```
+```
+passwd --> 123456
+```
+5.建立一個新的資料庫並授權一個使用者可以使用該資料庫
+  * 創建一個名為 zabbix_db 的新資料庫，並設定該資料庫的編碼為 UTF-8
+```
+create database zabbix_db character set utf8 collate utf8_bin;
+```
+  * 創建一個新的 MySQL 使用者帳號 zabbix，並設定該帳號的密碼為 password。@localhost 則代表這個帳號只能從本地主機進行登入。
+```
+create user zabbix@localhost identified by 'password';
+```
+  * 授權剛剛建立的 zabbix 使用者帳號可以使用 zabbix_db 資料庫的全部權限，這包括讀取、寫入、更新、刪除、創建資料表等操作。
+```
+grant all privileges on zabbix_db.* to zabbix@localhost;
+```
+  * 完成後離開
+```
+quit;
+```
+6.下載 Zabbix
+  * 到 [zabbix官網](https://www.zabbix.com/)下載 [5.0LTS centos7的版本](https://www.zabbix.com/download? 
+    zabbix=5.0&os_distribution=centos&os_version=7&components=server_frontend_agent&db=mysql&ws=apache)
+  * Linux 下載盡量選 LTS(Long Tern Support 長期維護)版本
+```
+rpm -Uvh https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-5.0-1.el7.noarch.rpm
+```
+```
+yum clean all
+```
+```
+yum install zabbix-server-mysql zabbix-agent -y
+```
+```
+yum install centos-release-scl -y
+```
+```
+vim /etc/yum.repos.d/zabbix.repo
+```
+  * 把 enable改成1
+```
+[zabbix-frontend]
+...
+enabled=1
+...
+```
+7.安裝前端軟體
+```
+yum install zabbix-web-mysql-scl zabbix-apache-conf-scl -y
+```
+8.導入 Zabbix 數據，並輸入剛剛設定的密碼`password`
+```
+zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix_db
+```
+9.修改帳號密碼
+```
+vim /etc/zabbix/zabbix_server.conf
+```
+  * 新增DBPassword和修改DBName
+```
+DBName=zabbix_db    # 100行
+DBUser=zabbix       # 116行
+DBPassword=password # 125行
+```
+10.修改時區
+  * 設定時區必須要把前面的分號拿掉
+```
+vim /etc/opt/rh/rh-php72/php-fpm.d/zabbix.conf
+```
+```
+php_value[date.timezone] = Asia/Taipei
+```
+11.重啟 Zabbix
+```
+systemctl restart zabbix-server zabbix-agent httpd rh-php72-php-fpm
+```
+```
+systemctl enable zabbix-server zabbix-agent httpd rh-php72-php-fpm
+```
+12.在瀏覽器上輸入第一台虛擬機的IP
+![zabbix-2](https://github.com/Sakura01210/note1/assets/79677919/4428e14d-2dcb-4564-9cc6-4bef20cb4788)
+* Zabbix 設定
+1.next step
+2.注意每一項都要是 OK 即可下一步
+3.設置
+```
+Database type : MySQL
+Database host : localhost
+Database port : 0
+Database name : zabbix_db
+User : zabbix
+Password : password
+```
+4.設置完成後即可重複下一步到結束
+5.登入
+```
+Username : Admin
+Password : zabbix
+```
+![zabbix-3](https://github.com/Sakura01210/note1/assets/79677919/24df705a-5164-4b0e-82d4-93581180fe13)
+* Client端(要兩台)
+1.下載 Zabbix
+```
+yum install https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-$ 5.0-1.el7.noarch.rpm -y
+```
+```
+yum install vim zabbix-agent zabbix-sender -y
+```
+2.修改配置
+```
+vim /etc/zabbix/zabbix_agentd.conf
+```
+```
+Server=192.168.198.134                # 伺服器(第一台虛擬機)的IP, 117行
+ServerActive=192.168.198.134          # 伺服器(第一台虛擬機)的IP, 163行
+Hostname=Clone of Clone of CentOS 7-2 # 目前客戶端的主機叫做什麼就改成什麼, 174行
+```
+3.啟動 Zabbix
+```
+systemctl start zabbix-agent
+```
+4.設定開機時啟動
+```
+systemctl enable zabbix-agent
+```
+5.查看 Zabbix 狀態
+```
+systemctl status zabbix-agent
+```
+![zabbix-4](https://github.com/Sakura01210/note1/assets/79677919/ae39799d-3d81-45d8-a025-94bb34ceef46)
+6.查看 Zabbix 使用的 Port
+```
+netstat -tunlp | grep zabbix
+```
+![zabbix-5](https://github.com/Sakura01210/note1/assets/79677919/3795ead3-db3b-4c97-b2c5-590da2bf070c)
+7.Configuration -> Hosts -> Create -> 以下設定好後按 Add
+  * Host
+```
+Host name : clone of CentOS 7-2   # 要被監控的虛擬機的名字
+
+Groups : Linux servers
+Interfaces : 
+	Agent : 192.168.198.133       # 要被監控的虛擬機的字IP
+```
+  * Templates(模板,有預設的監控項)
+```
+Link new templates : Template OS Linux by Zabbix agent
+```
+![zabbix-6](https://github.com/Sakura01210/note1/assets/79677919/5547f8dc-44f3-4eaa-afa3-fc26ced2799d)
+![zabbix-7](https://github.com/Sakura01210/note1/assets/79677919/c0a39197-eaf0-4d84-aafb-d6e246938f6b)
+8.重複第七步將第三台虛擬機放到 Zabbix 上 
+* 測試
+1.在 Server 端上安裝手動測試 Client 端的套件
+```
+yum install zabbix-get -y
+```
+2.測試(詢問client hostname)
+```
+zabbix_get -s 192.168.198.133 -p 10050 -k "system.hostname"
+```
+![zabbix-9](https://github.com/Sakura01210/note1/assets/79677919/01c25ec8-5b31-4861-a2dc-84cadc2e37ef)
+  * ZBX 要亮起綠色的才有成功
+![zabbix-10](https://github.com/Sakura01210/note1/assets/79677919/8868e056-40dc-4e38-98af-009feace276f)
